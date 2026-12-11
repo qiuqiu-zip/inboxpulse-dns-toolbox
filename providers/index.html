@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPF, DKIM & DMARC Setup Guides by Provider & Registrar — InboxPulse</title>
+  <meta name="description" content="Exact copy-paste SPF, DKIM, and DMARC records for every major email provider and DNS registrar.">
+  <link rel="canonical" href="https://inbox.aiverge.eu.cc/providers/index.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div id="sponsor-bar-mount"></div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand-logo"><span class="brand-mark">IP</span><span>InboxPulse</span></a>
+      <nav class="nav-links">
+        <a href="../tools/bulk-dns-checker.html">Bulk DNS</a>
+        <a href="../tools/dns-checker.html">DNS Checker</a>
+        <a href="../tools/spintax-checker.html">Spintax</a>
+        <a href="../tools/spam-checker.html">Spam Checker</a>
+        <a href="../guides/index.html">Guides</a>
+        <a href="../advertise.html" class="nav-sponsor-btn">Sponsor Us</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container" style="padding-top:32px;">
+    <h1 class="section-title" style="font-size:clamp(26px,4vw,36px);">DNS Setup Directory (24 Providers & Registrars)</h1>
+    <p class="section-sub">Exact copy-paste SPF, DKIM, and DMARC records for every major email provider and DNS registrar.</p>
+    <div class="grid-3">
+      
+        <a class="tool-card" href="./google-workspace-spf-dkim-dmarc.html">
+          <span class="badge badge-info" style="align-self:flex-start;">Mail Provider</span>
+          <h3>Google Workspace SPF, DKIM & DMARC Setup (2026)</h3>
+          <p>Exact TXT record (v=spf1 include:_spf.google.com ~all), selector google._domainkey, and cold email guardrails.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./microsoft-365-spf-dkim-dmarc.html">
+          <span class="badge badge-info" style="align-self:flex-start;">Mail Provider</span>
+          <h3>Microsoft 365 (Outlook) SPF, DKIM & DMARC Setup (2026)</h3>
+          <p>Exact TXT record (v=spf1 include:spf.protection.outlook.com -all), selector selector1._domainkey & selector2._domainkey, and cold email guardrails.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./zoho-mail-spf-dkim-dmarc.html">
+          <span class="badge badge-info" style="align-self:flex-start;">Mail Provider</span>
+          <h3>Zoho Mail SPF, DKIM & DMARC Setup (2026)</h3>
+          <p>Exact TXT record (v=spf1 include:zoho.com ~all), selector zmail._domainkey, and cold email guardrails.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./proton-mail-spf-dkim-dmarc.html">
+          <span class="badge badge-info" style="align-self:flex-start;">Mail Provider</span>
+          <h3>Proton Mail SPF, DKIM & DMARC Setup (2026)</h3>
+          <p>Exact TXT record (v=spf1 include:_spf.protonmail.ch ~all), selector protonmail._domainkey (1–3), and cold email guardrails.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./fastmail-spf-dkim-dmarc.html">
+          <span class="badge badge-info" style="align-self:flex-start;">Mail Provider</span>
+          <h3>Fastmail SPF, DKIM & DMARC Setup (2026)</h3>
+          <p>Exact TXT record (v=spf1 include:spf.messagingengine.com ~all), selector fm1._domainkey, fm2._domainkey, fm3._domainkey, and cold email guardrails.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./sendgrid-spf-dkim-dmarc.html">
+          <span class="badge badge-info" style="align-self:flex-start;">Mail Provider</span>
+          <h3>SendGrid SPF, DKIM & DMARC Setup (2026)</h3>
+          <p>Exact TXT record (v=spf1 include:sendgrid.net ~all), selector s1._domainkey & s2._domainkey, and cold email guardrails.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./mailgun-spf-dkim-dmarc.html">
+          <span class="badge badge-info" style="align-self:flex-start;">Mail Provider</span>
+          <h3>Mailgun SPF, DKIM & DMARC Setup (2026)</h3>
+          <p>Exact TXT record (v=spf1 include:mailgun.org ~all), selector krs._domainkey / pic._domainkey, and cold email guardrails.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./amazon-ses-spf-dkim-dmarc.html">
+          <span class="badge badge-info" style="align-self:flex-start;">Mail Provider</span>
+          <h3>Amazon SES SPF, DKIM & DMARC Setup (2026)</h3>
+          <p>Exact TXT record (v=spf1 include:amazonses.com ~all), selector 3 Easy DKIM CNAME tokens, and cold email guardrails.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./postmark-spf-dkim-dmarc.html">
+          <span class="badge badge-info" style="align-self:flex-start;">Mail Provider</span>
+          <h3>Postmark SPF, DKIM & DMARC Setup (2026)</h3>
+          <p>Exact TXT record (v=spf1 include:spf.mtasv.net ~all), selector YYYYMMDD._domainkey, and cold email guardrails.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./brevo-spf-dkim-dmarc.html">
+          <span class="badge badge-info" style="align-self:flex-start;">Mail Provider</span>
+          <h3>Brevo (Sendinblue) SPF, DKIM & DMARC Setup (2026)</h3>
+          <p>Exact TXT record (v=spf1 include:spf.brevo.com ~all), selector mail._domainkey, and cold email guardrails.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./resend-spf-dkim-dmarc.html">
+          <span class="badge badge-info" style="align-self:flex-start;">Mail Provider</span>
+          <h3>Resend SPF, DKIM & DMARC Setup (2026)</h3>
+          <p>Exact TXT record (v=spf1 include:amazonses.com ~all), selector resend._domainkey, and cold email guardrails.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./mailchimp-spf-dkim-dmarc.html">
+          <span class="badge badge-info" style="align-self:flex-start;">Mail Provider</span>
+          <h3>Mailchimp SPF, DKIM & DMARC Setup (2026)</h3>
+          <p>Exact TXT record (v=spf1 include:servers.mcsv.net ~all), selector k2._domainkey & k3._domainkey, and cold email guardrails.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./cloudflare-spf-dmarc-setup.html">
+          <span class="badge badge-ok" style="align-self:flex-start;">DNS Registrar</span>
+          <h3>How to Add SPF, DKIM & DMARC on Cloudflare DNS (2026)</h3>
+          <p>Exact Host fields (@ / _dmarc), TTL settings, and common Cloudflare DNS pitfalls.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./namecheap-spf-dmarc-setup.html">
+          <span class="badge badge-ok" style="align-self:flex-start;">DNS Registrar</span>
+          <h3>How to Add SPF, DKIM & DMARC on Namecheap (2026)</h3>
+          <p>Exact Host fields (@ / _dmarc), TTL settings, and common Namecheap pitfalls.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./godaddy-spf-dmarc-setup.html">
+          <span class="badge badge-ok" style="align-self:flex-start;">DNS Registrar</span>
+          <h3>How to Add SPF, DKIM & DMARC on GoDaddy (2026)</h3>
+          <p>Exact Host fields (@ / _dmarc), TTL settings, and common GoDaddy pitfalls.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./porkbun-spf-dmarc-setup.html">
+          <span class="badge badge-ok" style="align-self:flex-start;">DNS Registrar</span>
+          <h3>How to Add SPF, DKIM & DMARC on Porkbun (2026)</h3>
+          <p>Exact Host fields ((leave blank) / _dmarc), TTL settings, and common Porkbun pitfalls.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./spaceship-spf-dmarc-setup.html">
+          <span class="badge badge-ok" style="align-self:flex-start;">DNS Registrar</span>
+          <h3>How to Add SPF, DKIM & DMARC on Spaceship (2026)</h3>
+          <p>Exact Host fields (@ / _dmarc), TTL settings, and common Spaceship pitfalls.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./squarespace-domains-spf-dmarc-setup.html">
+          <span class="badge badge-ok" style="align-self:flex-start;">DNS Registrar</span>
+          <h3>How to Add SPF, DKIM & DMARC on Squarespace Domains (2026)</h3>
+          <p>Exact Host fields (@ / _dmarc), TTL settings, and common Squarespace Domains pitfalls.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./aws-route53-spf-dmarc-setup.html">
+          <span class="badge badge-ok" style="align-self:flex-start;">DNS Registrar</span>
+          <h3>How to Add SPF, DKIM & DMARC on AWS Route 53 (2026)</h3>
+          <p>Exact Host fields ((blank apex) / _dmarc), TTL settings, and common AWS Route 53 pitfalls.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./digitalocean-dns-spf-dmarc-setup.html">
+          <span class="badge badge-ok" style="align-self:flex-start;">DNS Registrar</span>
+          <h3>How to Add SPF, DKIM & DMARC on DigitalOcean DNS (2026)</h3>
+          <p>Exact Host fields (@ / _dmarc), TTL settings, and common DigitalOcean DNS pitfalls.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./hover-spf-dmarc-setup.html">
+          <span class="badge badge-ok" style="align-self:flex-start;">DNS Registrar</span>
+          <h3>How to Add SPF, DKIM & DMARC on Hover (2026)</h3>
+          <p>Exact Host fields (@ / _dmarc), TTL settings, and common Hover pitfalls.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./dynadot-spf-dmarc-setup.html">
+          <span class="badge badge-ok" style="align-self:flex-start;">DNS Registrar</span>
+          <h3>How to Add SPF, DKIM & DMARC on Dynadot (2026)</h3>
+          <p>Exact Host fields ((Main Domain) / _dmarc (Subdomain)), TTL settings, and common Dynadot pitfalls.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./ionos-spf-dmarc-setup.html">
+          <span class="badge badge-ok" style="align-self:flex-start;">DNS Registrar</span>
+          <h3>How to Add SPF, DKIM & DMARC on IONOS (2026)</h3>
+          <p>Exact Host fields (@ / _dmarc), TTL settings, and common IONOS pitfalls.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./ovhcloud-spf-dmarc-setup.html">
+          <span class="badge badge-ok" style="align-self:flex-start;">DNS Registrar</span>
+          <h3>How to Add SPF, DKIM & DMARC on OVHcloud (2026)</h3>
+          <p>Exact Host fields ((empty subdomain) / _dmarc), TTL settings, and common OVHcloud pitfalls.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+    </div>
+    <div data-mid-sponsor></div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span>&copy; 2026 InboxPulse Tools</span>
+        <span><a href="../index.html">Home</a> &bull; <a href="../providers/index.html">DNS Setup</a> &bull; <a href="../errors/index.html">Error Fixes</a> &bull; <a href="../compare/index.html">Comparisons</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

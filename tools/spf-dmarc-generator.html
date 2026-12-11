@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free SPF &amp; DMARC Record Generator (2026) — InboxPulse</title>
+  <meta name="description" content="Generate compliant SPF and DMARC DNS TXT records for Google Workspace, Microsoft 365, Zoho, Mailgun, SendGrid, AWS SES, and HubSpot. Instant DNS lookup counter.">
+  <link rel="canonical" href="https://inbox.aiverge.eu.cc/tools/spf-dmarc-generator.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div id="sponsor-bar-mount"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand-logo">
+        <span class="brand-mark">IP</span>
+        <span>InboxPulse</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./dns-checker.html">DNS Checker</a>
+        <a href="./spam-checker.html">Spam Checker</a>
+        <a href="./spf-dmarc-generator.html" class="active">SPF/DMARC Gen</a>
+        <a href="./email-list-cleaner.html">List Cleaner</a>
+        <a href="../guides/instantly-vs-smartlead.html">Guides</a>
+        <a href="../advertise.html" class="nav-sponsor-btn">Sponsor Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:32px;">
+    <div class="card">
+      <span class="badge badge-info">DNS Record Wizard</span>
+      <h1 style="margin:10px 0 8px; font-size:clamp(24px,3.6vw,34px); letter-spacing:-0.02em;">
+        SPF &amp; DMARC Record Generator
+      </h1>
+      <p style="margin:0 0 20px; color:var(--ink-secondary);">
+        Select every email service that sends on behalf of your domain. We automatically assemble compliant TXT records and track your 10-lookup SPF budget.
+      </p>
+
+      <div class="grid-2">
+        <div>
+          <label for="gen-domain" style="display:block; font-weight:600; font-size:14px; margin-bottom:6px;">Your Sending Domain</label>
+          <input type="text" id="gen-domain" class="input-text" value="yourcompany.com" placeholder="e.g. yourcompany.com">
+        </div>
+        <div>
+          <label for="gen-rua" style="display:block; font-weight:600; font-size:14px; margin-bottom:6px;">DMARC Report Email (rua)</label>
+          <input type="email" id="gen-rua" class="input-text" value="dmarc@yourcompany.com" placeholder="dmarc@yourcompany.com">
+        </div>
+      </div>
+
+      <h3 style="margin:22px 0 10px; font-size:15.5px;">1. Select Authorized Email Senders (SPF)</h3>
+      <div class="chip-grid" id="provider-chips">
+        <label class="chip-option"><input type="checkbox" value="include:_spf.google.com" checked> Google Workspace</label>
+        <label class="chip-option"><input type="checkbox" value="include:spf.protection.outlook.com"> Microsoft 365</label>
+        <label class="chip-option"><input type="checkbox" value="include:zoho.com"> Zoho Mail</label>
+        <label class="chip-option"><input type="checkbox" value="include:sendgrid.net"> SendGrid</label>
+        <label class="chip-option"><input type="checkbox" value="include:mailgun.org"> Mailgun</label>
+        <label class="chip-option"><input type="checkbox" value="include:amazonses.com"> Amazon SES</label>
+        <label class="chip-option"><input type="checkbox" value="include:spf.mtasv.net"> Postmark</label>
+        <label class="chip-option"><input type="checkbox" value="include:servers.mcsv.net"> Mailchimp</label>
+        <label class="chip-option"><input type="checkbox" value="include:spf.brevo.com"> Brevo (Sendinblue)</label>
+        <label class="chip-option"><input type="checkbox" value="include:spf.hubspotemail.net"> HubSpot</label>
+      </div>
+
+      <div class="grid-3 mt-24">
+        <div>
+          <label for="spf-qualifier" style="display:block; font-weight:600; font-size:14px; margin-bottom:6px;">SPF Enforcement</label>
+          <select id="spf-qualifier" class="select">
+            <option value="~all" selected>~all (SoftFail — Recommended)</option>
+            <option value="-all">-all (HardFail — Strict)</option>
+            <option value="?all">?all (Neutral — Testing)</option>
+          </select>
+        </div>
+        <div>
+          <label for="dmarc-policy" style="display:block; font-weight:600; font-size:14px; margin-bottom:6px;">DMARC Policy (p=)</label>
+          <select id="dmarc-policy" class="select">
+            <option value="none">p=none (Monitor First)</option>
+            <option value="quarantine" selected>p=quarantine (Recommended)</option>
+            <option value="reject">p=reject (Maximum Protection)</option>
+          </select>
+        </div>
+        <div>
+          <label for="dmarc-pct" style="display:block; font-weight:600; font-size:14px; margin-bottom:6px;">DMARC Coverage (%)</label>
+          <select id="dmarc-pct" class="select">
+            <option value="100" selected>100% of emails</option>
+            <option value="50">50% rollout</option>
+            <option value="25">25% rollout</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-16">
+        <label for="custom-ips" style="display:block; font-weight:600; font-size:14px; margin-bottom:6px;">Additional Dedicated IPv4 Addresses (optional, comma separated)</label>
+        <input type="text" id="custom-ips" class="input-text" placeholder="e.g. 192.0.2.10, 198.51.100.22">
+      </div>
+    </div>
+
+    <div class="grid-2 mt-24">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h2 style="margin:0; font-size:19px;">Generated SPF Record</h2>
+          <span id="spf-lookup-badge" class="badge badge-ok">1 / 10 Lookups</span>
+        </div>
+        <p style="font-size:13.5px; color:var(--ink-secondary); margin:8px 0 0;">
+          DNS Type: <strong>TXT</strong> &bull; Host/Name: <code>@</code> (root domain) &bull; TTL: <code>Auto / 3600</code>
+        </p>
+        <div class="code-block mt-16">
+          <button type="button" class="copy-btn" id="copy-spf">Copy</button>
+          <code id="spf-output"></code>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h2 style="margin:0; font-size:19px;">Generated DMARC Record</h2>
+          <span class="badge badge-ok">RFC 7489 Ready</span>
+        </div>
+        <p style="font-size:13.5px; color:var(--ink-secondary); margin:8px 0 0;">
+          DNS Type: <strong>TXT</strong> &bull; Host/Name: <code id="dmarc-host">_dmarc</code> &bull; TTL: <code>Auto / 3600</code>
+        </p>
+        <div class="code-block mt-16">
+          <button type="button" class="copy-btn" id="copy-dmarc">Copy</button>
+          <code id="dmarc-output"></code>
+        </div>
+      </div>
+    </div>
+
+    <div id="gen-aff-mount"></div>
+    <div data-mid-sponsor></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span>&copy; 2026 InboxPulse Tools</span>
+        <span><a href="../index.html">Home</a> &bull; <a href="./dns-checker.html">DNS Checker</a> &bull; <a href="./email-list-cleaner.html">List Cleaner</a> &bull; <a href="../advertise.html">Sponsor</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/spf-dmarc-generator.js"></script>
+</body>
+</html>

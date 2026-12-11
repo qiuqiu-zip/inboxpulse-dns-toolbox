@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Add SPF, DKIM & DMARC Records on Namecheap (2026) — InboxPulse</title>
+  <meta name="description" content="Exact Namecheap Advanced DNS instructions for SPF, DKIM, and DMARC TXT records without the common double-domain Host mistake.">
+  <link rel="canonical" href="https://inbox.aiverge.eu.cc/guides/namecheap-spf-dmarc-dns-setup.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div id="sponsor-bar-mount"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand-logo">
+        <span class="brand-mark">IP</span>
+        <span>InboxPulse</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../tools/dns-checker.html">DNS Checker</a>
+        <a href="../tools/spam-checker.html">Spam Checker</a>
+        <a href="../tools/spf-dmarc-generator.html">SPF/DMARC Gen</a>
+        <a href="../tools/email-list-cleaner.html">List Cleaner</a>
+        <a href="../tools/domain-calculator.html">Domain Calc</a>
+        <a href="./index.html" class="active">Guides</a>
+        <a href="../advertise.html" class="nav-sponsor-btn">Sponsor Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container-narrow" style="padding-top:32px;">
+    <article class="card prose">
+      <span class="badge badge-ok">Registrar Guide</span>
+      <h1 style="margin:10px 0 12px; font-size:clamp(26px,4vw,36px); line-height:1.2;">How to Add SPF, DKIM & DMARC Records on Namecheap (2026)</h1>
+      <p style="color:var(--ink-muted); font-size:14px;">
+        Updated December 2026 &bull; 4 min read &bull; By InboxPulse Deliverability Team
+      </p>
+      
+      <p>Namecheap is one of the easiest registrars for buying secondary outbound domains, but its <strong>Host</strong> field trips up many first-time setups because Namecheap automatically appends your root domain.</p>
+      <h2>The #1 Namecheap Mistake to Avoid</h2>
+      <p>Never type <code>_dmarc.yourdomain.com</code> into Namecheap's Host field—that accidentally creates <code>_dmarc.yourdomain.com.yourdomain.com</code>! Instead:</p>
+      <ul>
+        <li>For <strong>SPF</strong>, enter Host: <code>@</code></li>
+        <li>For <strong>DMARC</strong>, enter Host: <code>_dmarc</code></li>
+        <li>For <strong>Google DKIM</strong>, enter Host: <code>google._domainkey</code></li>
+        <li>For <strong>Microsoft DKIM</strong>, enter Host: <code>selector1._domainkey</code> and <code>selector2._domainkey</code></li>
+      </ul>
+      <h2>Step-by-Step in Namecheap Advanced DNS</h2>
+      <ol>
+        <li>Go to <strong>Domain List</strong> &rarr; click <strong>Manage</strong> next to your secondary domain &rarr; open the <strong>Advanced DNS</strong> tab.</li>
+        <li>Delete any default Namecheap parking CNAME or URL redirect records that conflict with your mail setup.</li>
+        <li>Add your TXT records generated from our <a href="../tools/spf-dmarc-generator.html">SPF &amp; DMARC Generator</a> with TTL set to <strong>Automatic</strong>.</li>
+        <li>Wait 10–30 minutes and confirm everything passes with our <a href="../tools/dns-checker.html">Live DNS Checker</a>.</li>
+      </ol>
+    
+      <div id="guide-aff-mount"></div>
+    </article>
+
+    <div data-mid-sponsor></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span>&copy; 2026 InboxPulse Tools</span>
+        <span><a href="../index.html">Home</a> &bull; <a href="./index.html">All Guides</a> &bull; <a href="../tools/dns-checker.html">DNS Checker</a> &bull; <a href="../advertise.html">Sponsor</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js"></script>
+  <script>
+    window.InboxPulse.onReady(function () {
+      window.InboxPulse.renderContextualAff(
+        document.getElementById("guide-aff-mount"),
+        ["instantly","smartlead","lemlist"],
+        "Launch Cold Campaigns Across Multiple Secondary Domains",
+        "Connect unlimited Namecheap secondary domains with built-in warmup and rotation."
+      );
+    });
+  </script>
+</body>
+</html>

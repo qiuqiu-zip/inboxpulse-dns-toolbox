@@ -1,0 +1,85 @@
+{
+  "site": {
+    "name": "InboxPulse",
+    "tagline": "Free Cold Email Deliverability & DNS Toolbox",
+    "domain": "https://inbox.aiverge.eu.cc",
+    "contactEmail": "sponsors@aiverge.eu.cc",
+    "analytics": {
+      "googleAnalyticsId": "",
+      "plausibleDomain": "",
+      "adsenseClientId": ""
+    }
+  },
+  "sponsorBanner": {
+    "enabled": true,
+    "mode": "house",
+    "house": {
+      "badge": "FEATURED",
+      "text": "Scale cold email safely with unlimited mailboxes, auto IP rotation & built-in AI warmup.",
+      "ctaText": "Try Smartlead Free →",
+      "urlKey": "smartlead"
+    },
+    "custom": {
+      "badge": "SPONSOR",
+      "text": "Reach 10,000+ B2B outreach teams & agencies every month. Fixed $399/mo banner slot.",
+      "ctaText": "Book This Slot →",
+      "url": "/advertise.html"
+    }
+  },
+  "affiliates": {
+    "instantly": {
+      "name": "Instantly.ai",
+      "tagline": "Unlimited email accounts + built-in AI warmup & deliverability network",
+      "commissionNote": "20%–40% recurring via PartnerStack",
+      "signupUrl": "https://instantly.ai/affiliates",
+      "url": "https://instantly.ai/",
+      "badge": "Best Overall",
+      "cta": "Start Free Trial on Instantly →"
+    },
+    "smartlead": {
+      "name": "Smartlead.ai",
+      "tagline": "Unlimited mailboxes, auto-rotating IPs & agency white-label client portals",
+      "commissionNote": "15%–35% lifetime recurring via Rewardful",
+      "signupUrl": "https://www.smartlead.ai/affiliate-program",
+      "url": "https://smartlead.ai/?via=shengqiu",
+      "badge": "Best for Agencies",
+      "cta": "Try Smartlead Free →"
+    },
+    "lemlist": {
+      "name": "lemlist",
+      "tagline": "Multichannel cold email + LinkedIn sequences + built-in lemwarm",
+      "commissionNote": "25% recurring for 12 months via PartnerStack",
+      "signupUrl": "https://www.lemlist.com/affiliates",
+      "url": "https://www.lemlist.com/",
+      "badge": "Best Multichannel",
+      "cta": "Explore lemlist →"
+    },
+    "warmupinbox": {
+      "name": "Warmup Inbox",
+      "tagline": "Dedicated automated email warmup & live blacklist monitoring",
+      "commissionNote": "20% lifetime recurring via Reditus",
+      "signupUrl": "https://www.warmupinbox.com/affiliate-program",
+      "url": "https://www.warmupinbox.com/",
+      "badge": "Pure Warmup",
+      "cta": "Fix Inbox Placement →"
+    },
+    "apollo": {
+      "name": "Apollo.io",
+      "tagline": "275M+ verified B2B contacts with built-in email verification",
+      "commissionNote": "20% recurring via PartnerStack",
+      "signupUrl": "https://www.apollo.io/affiliates",
+      "url": "https://www.apollo.io/",
+      "badge": "B2B Leads",
+      "cta": "Get Verified B2B Leads →"
+    }
+  },
+  "adSlots": {
+    "midPageSponsor": {
+      "enabled": true,
+      "title": "Want Your SaaS Featured Here?",
+      "description": "High-intent B2B sales teams, founders, and cold email agencies use InboxPulse daily to audit domains and campaigns. Flat-fee monthly placements available (Card or USDT).",
+      "ctaText": "View Sponsorship Rates ($399/mo) →",
+      "url": "/advertise.html"
+    }
+  }
+}

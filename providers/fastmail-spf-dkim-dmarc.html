@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fastmail SPF, DKIM & DMARC Setup Guide (2026) — InboxPulse</title>
+  <meta name="description" content="Copy-paste Fastmail SPF (v=spf1 include:spf.messagingengine.com ~all), DKIM (fm1._domainkey, fm2._domainkey, fm3._domainkey), and DMARC TXT records with 2026 deliverability limits and live DNS verification.">
+  <link rel="canonical" href="https://inbox.aiverge.eu.cc/providers/fastmail-spf-dkim-dmarc.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the official SPF record for Fastmail?","acceptedAnswer":{"@type":"Answer","text":"Use \"v=spf1 include:spf.messagingengine.com ~all\" as a TXT record on your root host (@). Never publish two separate v=spf1 records on the same domain."}},{"@type":"Question","name":"How many emails per day can I send from Fastmail?","acceptedAnswer":{"@type":"Answer","text":"For cold outreach, stay within 25–35 emails/inbox after a 14-day automated warmup period."}}]}</script>
+</head>
+<body>
+  <div id="sponsor-bar-mount"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand-logo">
+        <span class="brand-mark">IP</span>
+        <span>InboxPulse</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../tools/bulk-dns-checker.html">Bulk DNS</a>
+        <a href="../tools/dns-checker.html">DNS Checker</a>
+        <a href="../tools/spintax-checker.html">Spintax</a>
+        <a href="../tools/spam-checker.html">Spam Checker</a>
+        <a href="../tools/spf-dmarc-generator.html">SPF/DMARC Gen</a>
+        <a href="../guides/index.html">Guides</a>
+        <a href="../advertise.html" class="nav-sponsor-btn">Sponsor Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container-narrow" style="padding-top:32px;">
+    <article class="card prose">
+      <span class="badge badge-info">Mail Provider Setup</span>
+      <h1 style="margin:10px 0 10px; font-size:clamp(25px,4vw,35px); line-height:1.2;">Fastmail SPF, DKIM & DMARC Setup Guide (2026)</h1>
+      <p style="color:var(--ink-muted); font-size:14.5px; margin-bottom:20px;">Verified DNS records, 1/10 SPF lookup budget, and cold outreach sending limits for Fastmail.</p>
+      
+    <p>Configuring <strong>SPF, DKIM, and DMARC</strong> accurately for <strong>Fastmail</strong> is mandatory in 2026 to pass Gmail and Yahoo bulk sender requirements and stay in the primary inbox.</p>
+    <h2>1. Official Fastmail SPF Record</h2>
+    <p>Publish this single <strong>TXT</strong> record on your root domain (<code>@</code>). It consumes approximately <strong>1 of 10</strong> allowed RFC 7208 DNS lookups:</p>
+    <div class="code-block"><code>v=spf1 include:spf.messagingengine.com ~all</code></div>
+    <p>Combining Fastmail with other tools? Build a merged, error-free record with our <a href="../tools/spf-dmarc-generator.html">Free SPF &amp; DMARC Generator</a>.</p>
+    <h2>2. Fastmail DKIM Authentication</h2>
+    <ul>
+      <li><strong>Selector / Host:</strong> <code>fm1._domainkey, fm2._domainkey, fm3._domainkey</code></li>
+      <li><strong>DNS Record Type:</strong> 3 CNAME records</li>
+      <li><strong>Pro Tip:</strong> Publish all three fm1/fm2/fm3 CNAME records so Fastmail rotates DKIM keys seamlessly.</li>
+    </ul>
+    <h2>3. Recommended DMARC Record</h2>
+    <p>Add a TXT record at host <code>_dmarc</code>:</p>
+    <div class="code-block"><code>v=DMARC1; p=quarantine; pct=100; rua=mailto:dmarc@yourdomain.com; adkim=r; aspf=r;</code></div>
+    <h2>4. Safe Cold Email Sending Limits for Fastmail</h2>
+    <p>Recommended daily cap: <strong>25–35 emails/inbox</strong>. Managing multiple domains? Audit up to 50 domains simultaneously in our <a href="../tools/bulk-dns-checker.html">Bulk DNS Auditor</a> or size your infrastructure with the <a href="../tools/domain-calculator.html">Cold Email Domain Calculator</a>.</p>
+    <div class="card mt-16" style="background:var(--brand-soft); border-color:#bfdbfe;">
+      <strong>Verify Your Fastmail Domain Right Now:</strong>
+      <p style="margin:6px 0 12px; font-size:14px;">Run a free live Cloudflare DoH check for SPF lookups, DMARC alignment, MX records, and DKIM.</p>
+      <a href="../tools/dns-checker.html" class="btn btn-primary btn-sm">Open Live DNS Checker →</a>
+      <a href="../tools/bulk-dns-checker.html" class="btn btn-secondary btn-sm" style="margin-left:8px;">Bulk Check 50 Domains</a>
+    </div>
+  
+      <h2>Frequently Asked Questions</h2><h3>What is the official SPF record for Fastmail?</h3><p>Use "v=spf1 include:spf.messagingengine.com ~all" as a TXT record on your root host (@). Never publish two separate v=spf1 records on the same domain.</p><h3>How many emails per day can I send from Fastmail?</h3><p>For cold outreach, stay within 25–35 emails/inbox after a 14-day automated warmup period.</p>
+      <div id="pseo-aff-mount"></div>
+    </article>
+
+    <div data-mid-sponsor></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span>&copy; 2026 InboxPulse Tools</span>
+        <span>
+          <a href="../index.html">Home</a> &bull;
+          <a href="../providers/index.html">DNS Setup Directory</a> &bull;
+          <a href="../errors/index.html">Error Fixes</a> &bull;
+          <a href="../compare/index.html">Comparisons</a> &bull;
+          <a href="../advertise.html">Sponsor</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js"></script>
+  <script>
+    window.InboxPulse.onReady(function () {
+      window.InboxPulse.renderContextualAff(
+        document.getElementById("pseo-aff-mount"),
+        ["instantly","smartlead","warmupinbox"],
+        "Scale Authenticated Cold Email Without Landing in Spam",
+        "Pair verified SPF, DKIM, and DMARC records with unlimited mailbox rotation and automated warmup."
+      );
+    });
+  </script>
+</body>
+</html>

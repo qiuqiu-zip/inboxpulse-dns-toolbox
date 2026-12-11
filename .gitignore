@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+OWNER_SOP.md
+LAUNCH_KIT.md
+google*.html
+scripts/deploy.sh

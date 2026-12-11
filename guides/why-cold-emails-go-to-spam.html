@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Are My Cold Emails Going to Spam? 12 Root Causes & Instant Fixes — InboxPulse</title>
+  <meta name="description" content="Diagnose why your B2B cold emails land in Gmail or Outlook spam folders. A 12-point technical, list-hygiene, and copy checklist with free instant tools.">
+  <link rel="canonical" href="https://inbox.aiverge.eu.cc/guides/why-cold-emails-go-to-spam.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div id="sponsor-bar-mount"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand-logo">
+        <span class="brand-mark">IP</span>
+        <span>InboxPulse</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../tools/dns-checker.html">DNS Checker</a>
+        <a href="../tools/spam-checker.html">Spam Checker</a>
+        <a href="../tools/spf-dmarc-generator.html">SPF/DMARC Gen</a>
+        <a href="../tools/email-list-cleaner.html">List Cleaner</a>
+        <a href="../tools/domain-calculator.html">Domain Calc</a>
+        <a href="./index.html" class="active">Guides</a>
+        <a href="../advertise.html" class="nav-sponsor-btn">Sponsor Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container-narrow" style="padding-top:32px;">
+    <article class="card prose">
+      <span class="badge badge-err">Troubleshooting</span>
+      <h1 style="margin:10px 0 12px; font-size:clamp(26px,4vw,36px); line-height:1.2;">Why Are My Cold Emails Going to Spam? 12 Root Causes & Instant Fixes</h1>
+      <p style="color:var(--ink-muted); font-size:14px;">
+        Updated December 2026 &bull; 6 min read &bull; By InboxPulse Deliverability Team
+      </p>
+      
+      <p>When reply rates suddenly collapse from 4% to 0.3%, your copy rarely broke overnight—your domain tripped a spam filter. Walk through these 12 root causes in order to pinpoint and fix the leak today.</p>
+      <h2>Infrastructure &amp; DNS Causes (1–4)</h2>
+      <ol>
+        <li><strong>Missing or Duplicate SPF Records:</strong> Two <code>v=spf1</code> TXT records immediately cause SPF PermError. Check live with our <a href="../tools/dns-checker.html">DNS Checker</a>.</li>
+        <li><strong>SPF Exceeds 10 DNS Lookups:</strong> Adding HubSpot, Mailchimp, SendGrid, and Google Workspace on one domain often pushes nested lookups past RFC 7208's hard cap of 10.</li>
+        <li><strong>Missing DKIM or DMARC:</strong> Unauthenticated senders are auto-filtered by Gmail and Yahoo.</li>
+        <li><strong>No Custom Tracking Domain (or Open Tracking Left On):</strong> Shared tracking pixel domains get blacklisted fast. Turn off open tracking on cold campaigns for an immediate +10–15% deliverability lift.</li>
+      </ol>
+      <h2>Sending Behavior &amp; Volume Causes (5–8)</h2>
+      <ol start="5">
+        <li><strong>Blasting Too Many Emails per Inbox:</strong> Keep cold sends under 30–50/day per mailbox. Use our <a href="../tools/domain-calculator.html">Domain Calculator</a> to size your infrastructure.</li>
+        <li><strong>Skipping 14-Day Domain Warmup:</strong> Brand-new domains with zero engagement history look identical to spammers.</li>
+        <li><strong>Zero Spintax / Identical Templates:</strong> Sending 1,000 byte-identical messages triggers Gmail's bulk fingerprint filters.</li>
+        <li><strong>Sending from Your Main Corporate Domain:</strong> Always isolate cold outreach on secondary lookalike domains.</li>
+      </ol>
+      <h2>List Hygiene &amp; Copy Causes (9–12)</h2>
+      <ol start="9">
+        <li><strong>Bounce Rate Over 2%:</strong> Clean duplicates, syntax errors, and disposable domains first in our <a href="../tools/email-list-cleaner.html">Email List Cleaner</a> and verify catch-all addresses before sending.</li>
+        <li><strong>Promotional Spam Trigger Words:</strong> Phrases like "100% free", "urgent", and "guaranteed ROI" trigger content filters. Scan every sequence in our <a href="../tools/spam-checker.html">Spam Word Checker</a>.</li>
+        <li><strong>Too Many Links or Images in Touch #1:</strong> Send plain-text first touches with zero links and zero heavy HTML signatures.</li>
+        <li><strong>No Easy Opt-Out:</strong> Giving annoyed prospects a polite "reply 'no' if not relevant" prevents them from hitting the Gmail Report Spam button.</li>
+      </ol>
+    
+      <div id="guide-aff-mount"></div>
+    </article>
+
+    <div data-mid-sponsor></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span>&copy; 2026 InboxPulse Tools</span>
+        <span><a href="../index.html">Home</a> &bull; <a href="./index.html">All Guides</a> &bull; <a href="../tools/dns-checker.html">DNS Checker</a> &bull; <a href="../advertise.html">Sponsor</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js"></script>
+  <script>
+    window.InboxPulse.onReady(function () {
+      window.InboxPulse.renderContextualAff(
+        document.getElementById("guide-aff-mount"),
+        ["warmupinbox","instantly","apollo"],
+        "Rescue Your Sender Reputation Faster",
+        "Combine verified B2B data, automated warmup, and strict daily sending caps to restore 90%+ inbox placement."
+      );
+    });
+  </script>
+</body>
+</html>

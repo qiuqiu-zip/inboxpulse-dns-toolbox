@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free SPF, DKIM, DMARC &amp; MX Checker (Live DNS Audit) — InboxPulse</title>
+  <meta name="description" content="Run a free live SPF, DKIM, DMARC, and MX DNS audit for any sending domain. Detect SPF 10-lookup limits, missing DMARC policies, and get instant copy-paste fix records.">
+  <link rel="canonical" href="https://inbox.aiverge.eu.cc/tools/dns-checker.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "InboxPulse SPF, DKIM & DMARC Checker",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <div id="sponsor-bar-mount"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand-logo">
+        <span class="brand-mark">IP</span>
+        <span>InboxPulse</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./dns-checker.html" class="active">DNS Checker</a>
+        <a href="./spam-checker.html">Spam Checker</a>
+        <a href="./spf-dmarc-generator.html">SPF/DMARC Gen</a>
+        <a href="./email-list-cleaner.html">List Cleaner</a>
+        <a href="../guides/instantly-vs-smartlead.html">Guides</a>
+        <a href="../advertise.html" class="nav-sponsor-btn">Sponsor Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:32px;">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span class="badge badge-info">Live DNS Diagnostics</span>
+        <a href="./bulk-dns-checker.html" style="font-size:13.5px; font-weight:600;">Auditing 10–50 domains? Use Bulk DNS Auditor →</a>
+      </div>
+      <h1 style="margin:10px 0 8px; font-size:clamp(24px,3.6vw,34px); letter-spacing:-0.02em;">
+        Free SPF, DKIM, DMARC &amp; MX Record Checker
+      </h1>
+      <p style="margin:0 0 20px; color:var(--ink-secondary);">
+        Check if your sending domain meets Google &amp; Yahoo 2026 bulk-sender authentication requirements. Live DNS queries run directly via Cloudflare DoH.
+      </p>
+
+      <form id="dns-form" style="display:flex; gap:10px; flex-wrap:wrap;">
+        <input
+          type="text"
+          id="domain-input"
+          class="input-text"
+          style="flex:1; min-width:240px;"
+          placeholder="Enter domain or email (e.g. stripe.com or alex@company.io)"
+          required
+        >
+        <input
+          type="text"
+          id="selector-input"
+          class="input-text"
+          style="width:210px;"
+          placeholder="DKIM selector (optional)"
+        >
+        <button type="submit" id="check-btn" class="btn btn-primary">Inspect Domain</button>
+      </form>
+
+      <div class="sample-links mt-16">
+        Quick test:
+        <button type="button" data-quick-domain="stripe.com">stripe.com</button>
+        <button type="button" data-quick-domain="hubspot.com">hubspot.com</button>
+        <button type="button" data-quick-domain="instantly.ai">instantly.ai</button>
+        <button type="button" data-quick-domain="example.com">example.com</button>
+      </div>
+    </div>
+
+    <div id="dns-loading" style="display:none; text-align:center; padding:32px; color:var(--ink-secondary);">
+      Querying live SPF, DMARC, MX, and DKIM DNS records...
+    </div>
+
+    <div id="dns-error" class="card mt-24" style="display:none; border-color:var(--err-border); background:var(--err-bg); color:var(--err);"></div>
+
+    <div id="dns-results" class="mt-24" style="display:none;">
+      <div id="score-banner-mount"></div>
+
+      <div class="grid-2">
+        <div class="card" id="card-spf"></div>
+        <div class="card" id="card-dmarc"></div>
+        <div class="card" id="card-mx"></div>
+        <div class="card" id="card-dkim"></div>
+      </div>
+
+      <div id="dns-aff-mount"></div>
+    </div>
+
+    <section class="prose mt-32 card">
+      <h2>Why Cold Email Domains Fail Deliverability Checks</h2>
+      <p>
+        Since Google and Yahoo enforced strict sender authentication rules, any domain sending outreach without valid <strong>SPF</strong>, <strong>DKIM</strong>, and <strong>DMARC</strong> records risks automatic rejection or silent spam-folder placement.
+      </p>
+      <ul>
+        <li><strong>SPF (Sender Policy Framework):</strong> Lists which mail servers can send on your domain's behalf. Keep DNS lookups at or under <strong>10</strong> to avoid PermError failures.</li>
+        <li><strong>DMARC (Domain-based Message Authentication):</strong> Tells receiving servers how to handle unauthenticated mail (<code>p=none</code>, <code>p=quarantine</code>, or <code>p=reject</code>) and where to send aggregate reports.</li>
+        <li><strong>DKIM (DomainKeys Identified Mail):</strong> Adds a cryptographic signature to every email header so providers can verify the message was not altered in transit.</li>
+      </ul>
+      <p>
+        Need to create missing records? Use our <a href="./spf-dmarc-generator.html">Free SPF &amp; DMARC Record Generator</a> or follow our <a href="../guides/fix-dmarc-spf-cold-email.html">10-Minute DNS Fix Checklist</a>.
+      </p>
+    </section>
+
+    <div data-mid-sponsor></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span>&copy; 2026 InboxPulse Tools</span>
+        <span><a href="../index.html">Home</a> &bull; <a href="./spam-checker.html">Spam Checker</a> &bull; <a href="./spf-dmarc-generator.html">SPF/DMARC Gen</a> &bull; <a href="../advertise.html">Sponsor</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/dns-checker.js"></script>
+</body>
+</html>

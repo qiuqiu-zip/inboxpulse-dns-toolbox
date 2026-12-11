@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Add SPF, DKIM & DMARC Records on Squarespace Domains (2026) — InboxPulse</title>
+  <meta name="description" content="Step-by-step Squarespace Domains DNS setup for SPF, DKIM, and DMARC. Exact Host syntax (@, _dmarc), TTL values, and live verification.">
+  <link rel="canonical" href="https://inbox.aiverge.eu.cc/providers/squarespace-domains-spf-dmarc-setup.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What should I enter in the Host field for DMARC on Squarespace Domains?","acceptedAnswer":{"@type":"Answer","text":"Enter \"_dmarc\" as a TXT record. Avoid duplicating your full domain name if Squarespace Domains appends it automatically."}},{"@type":"Question","name":"How long does Squarespace Domains DNS take to propagate?","acceptedAnswer":{"@type":"Answer","text":"Usually 5 to 30 minutes. You can test live propagation immediately with InboxPulse's Cloudflare DoH DNS Checker."}}]}</script>
+</head>
+<body>
+  <div id="sponsor-bar-mount"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand-logo">
+        <span class="brand-mark">IP</span>
+        <span>InboxPulse</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../tools/bulk-dns-checker.html">Bulk DNS</a>
+        <a href="../tools/dns-checker.html">DNS Checker</a>
+        <a href="../tools/spintax-checker.html">Spintax</a>
+        <a href="../tools/spam-checker.html">Spam Checker</a>
+        <a href="../tools/spf-dmarc-generator.html">SPF/DMARC Gen</a>
+        <a href="../guides/index.html">Guides</a>
+        <a href="../advertise.html" class="nav-sponsor-btn">Sponsor Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container-narrow" style="padding-top:32px;">
+    <article class="card prose">
+      <span class="badge badge-ok">DNS Registrar Guide</span>
+      <h1 style="margin:10px 0 10px; font-size:clamp(25px,4vw,35px); line-height:1.2;">How to Add SPF, DKIM & DMARC Records on Squarespace Domains</h1>
+      <p style="color:var(--ink-muted); font-size:14.5px; margin-bottom:20px;">Avoid common Squarespace Domains DNS formatting traps and pass Google & Yahoo bulk sender checks.</p>
+      
+    <p>Setting up cold email authentication on <strong>Squarespace Domains</strong> takes under 5 minutes when you use the exact Host syntax Squarespace Domains expects.</p>
+    <h2>Exact Squarespace Domains DNS Record Table</h2>
+    <table class="compare-table">
+      <thead><tr><th>Record</th><th>Type</th><th>Host / Name on Squarespace Domains</th><th>TTL</th><th>Example Value</th></tr></thead>
+      <tbody>
+        <tr><td><strong>SPF</strong></td><td>TXT</td><td><code>@</code></td><td>Default</td><td><code>v=spf1 include:_spf.google.com ~all</code></td></tr>
+        <tr><td><strong>DMARC</strong></td><td>TXT</td><td><code>_dmarc</code></td><td>Default</td><td><code>v=DMARC1; p=quarantine; pct=100; rua=mailto:dmarc@domain.com;</code></td></tr>
+        <tr><td><strong>DKIM</strong></td><td>TXT / CNAME</td><td><code>google._domainkey</code> (or M365 selector1/2)</td><td>Default</td><td>Paste key from your mail admin console</td></tr>
+      </tbody>
+    </table>
+    <h2>Watch Out for This Squarespace Domains Gotcha</h2>
+    <p>Migrated Google Domains accounts live under DNS Settings → Custom Records. Wrap long 2048-bit DKIM keys cleanly without extra line breaks.</p>
+    <h2>Step-by-Step Verification</h2>
+    <ol>
+      <li>Generate your exact SPF and DMARC values in our <a href="../tools/spf-dmarc-generator.html">SPF &amp; DMARC Generator</a>.</li>
+      <li>Save the TXT records inside your <strong>Squarespace Domains</strong> DNS dashboard.</li>
+      <li>Wait 5–30 minutes and verify propagation live with our <a href="../tools/dns-checker.html">Single DNS Checker</a> or audit 10–50 secondary domains at once in our <a href="../tools/bulk-dns-checker.html">Bulk DNS Auditor</a>.</li>
+    </ol>
+  
+      <h2>Frequently Asked Questions</h2><h3>What should I enter in the Host field for DMARC on Squarespace Domains?</h3><p>Enter "_dmarc" as a TXT record. Avoid duplicating your full domain name if Squarespace Domains appends it automatically.</p><h3>How long does Squarespace Domains DNS take to propagate?</h3><p>Usually 5 to 30 minutes. You can test live propagation immediately with InboxPulse's Cloudflare DoH DNS Checker.</p>
+      <div id="pseo-aff-mount"></div>
+    </article>
+
+    <div data-mid-sponsor></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span>&copy; 2026 InboxPulse Tools</span>
+        <span>
+          <a href="../index.html">Home</a> &bull;
+          <a href="../providers/index.html">DNS Setup Directory</a> &bull;
+          <a href="../errors/index.html">Error Fixes</a> &bull;
+          <a href="../compare/index.html">Comparisons</a> &bull;
+          <a href="../advertise.html">Sponsor</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js"></script>
+  <script>
+    window.InboxPulse.onReady(function () {
+      window.InboxPulse.renderContextualAff(
+        document.getElementById("pseo-aff-mount"),
+        ["instantly","smartlead","warmupinbox"],
+        "Scale Authenticated Cold Email Without Landing in Spam",
+        "Pair verified SPF, DKIM, and DMARC records with unlimited mailbox rotation and automated warmup."
+      );
+    });
+  </script>
+</body>
+</html>

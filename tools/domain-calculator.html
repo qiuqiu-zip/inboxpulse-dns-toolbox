@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cold Email Domain &amp; Mailbox Calculator (2026 Infrastructure Planner) — InboxPulse</title>
+  <meta name="description" content="Calculate exactly how many secondary domains, Google Workspace/M365 mailboxes, and warmup days you need to hit your monthly cold email volume safely without landing in spam.">
+  <link rel="canonical" href="https://inbox.aiverge.eu.cc/tools/domain-calculator.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "InboxPulse Cold Email Domain & Mailbox Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <div id="sponsor-bar-mount"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand-logo">
+        <span class="brand-mark">IP</span>
+        <span>InboxPulse</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./dns-checker.html">DNS Checker</a>
+        <a href="./spam-checker.html">Spam Checker</a>
+        <a href="./spf-dmarc-generator.html">SPF/DMARC Gen</a>
+        <a href="./email-list-cleaner.html">List Cleaner</a>
+        <a href="./domain-calculator.html" class="active">Domain Calc</a>
+        <a href="../guides/index.html">Guides</a>
+        <a href="../advertise.html" class="nav-sponsor-btn">Sponsor Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:32px;">
+    <div class="card">
+      <span class="badge badge-info">Outbound Infrastructure Planner</span>
+      <h1 style="margin:10px 0 8px; font-size:clamp(24px,3.6vw,34px); letter-spacing:-0.02em;">
+        Cold Email Domain, Mailbox &amp; Cost Calculator
+      </h1>
+      <p style="margin:0 0 20px; color:var(--ink-secondary);">
+        Plan a safe multi-domain cold email architecture using 2026 Google &amp; Microsoft daily sending guardrails (30–50 cold emails per inbox, max 2–3 inboxes per domain).
+      </p>
+
+      <div class="grid-3">
+        <div>
+          <label for="calc-monthly" style="display:block; font-weight:600; font-size:14px; margin-bottom:6px;">Target Cold Emails / Month</label>
+          <input type="number" id="calc-monthly" class="input-text" value="15000" min="500" max="500000" step="500">
+        </div>
+        <div>
+          <label for="calc-per-inbox" style="display:block; font-weight:600; font-size:14px; margin-bottom:6px;">Safe Cold Emails / Inbox / Day</label>
+          <select id="calc-per-inbox" class="select">
+            <option value="25">25 / day (Ultra-Safe — New Domains)</option>
+            <option value="35" selected>35 / day (2026 Industry Sweet Spot)</option>
+            <option value="50">50 / day (Mature Warmed Domains)</option>
+          </select>
+        </div>
+        <div>
+          <label for="calc-per-domain" style="display:block; font-weight:600; font-size:14px; margin-bottom:6px;">Mailboxes per Secondary Domain</label>
+          <select id="calc-per-domain" class="select">
+            <option value="2">2 mailboxes / domain (Safest)</option>
+            <option value="3" selected>3 mailboxes / domain (Standard)</option>
+            <option value="4">4 mailboxes / domain (Aggressive)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-3 mt-16">
+        <div>
+          <label for="calc-workdays" style="display:block; font-weight:600; font-size:14px; margin-bottom:6px;">Sending Days / Month</label>
+          <input type="number" id="calc-workdays" class="input-text" value="22" min="10" max="30">
+        </div>
+        <div>
+          <label for="calc-mailbox-cost" style="display:block; font-weight:600; font-size:14px; margin-bottom:6px;">Mailbox Cost ($/mo each)</label>
+          <input type="number" id="calc-mailbox-cost" class="input-text" value="6" min="1" max="20" step="0.5">
+        </div>
+        <div>
+          <label for="calc-reply-rate" style="display:block; font-weight:600; font-size:14px; margin-bottom:6px;">Expected Positive Reply Rate (%)</label>
+          <input type="number" id="calc-reply-rate" class="input-text" value="1.5" min="0.1" max="15" step="0.1">
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-4 mt-24">
+      <div class="card" style="padding:18px;">
+        <div style="font-size:12.5px; color:var(--ink-muted);">Secondary Domains Needed</div>
+        <div id="out-domains" style="font-size:32px; font-weight:800; color:var(--brand);">0</div>
+        <div id="out-domains-cost" style="font-size:12.5px; color:var(--ink-secondary); margin-top:4px;"></div>
+      </div>
+      <div class="card" style="padding:18px;">
+        <div style="font-size:12.5px; color:var(--ink-muted);">Total Mailboxes Needed</div>
+        <div id="out-mailboxes" style="font-size:32px; font-weight:800; color:var(--ink);">0</div>
+        <div id="out-daily-cap" style="font-size:12.5px; color:var(--ink-secondary); margin-top:4px;"></div>
+      </div>
+      <div class="card" style="padding:18px;">
+        <div style="font-size:12.5px; color:var(--ink-muted);">Est. Monthly Infra Cost</div>
+        <div id="out-monthly-cost" style="font-size:32px; font-weight:800; color:var(--ok);">$0</div>
+        <div style="font-size:12.5px; color:var(--ink-secondary); margin-top:4px;">Mailboxes + Unlimited Sequencer</div>
+      </div>
+      <div class="card" style="padding:18px;">
+        <div style="font-size:12.5px; color:var(--ink-muted);">Projected Positive Replies/mo</div>
+        <div id="out-replies" style="font-size:32px; font-weight:800; color:var(--warn);">0</div>
+        <div id="out-cost-per-reply" style="font-size:12.5px; color:var(--ink-secondary); margin-top:4px;"></div>
+      </div>
+    </div>
+
+    <div class="card mt-24">
+      <h2 style="margin:0 0 10px; font-size:19px;">Recommended Rollout Blueprint</h2>
+      <ul id="out-blueprint" style="margin:0; padding-left:20px; font-size:14.5px; color:var(--ink-secondary); line-height:1.8;"></ul>
+    </div>
+
+    <div id="calc-aff-mount"></div>
+    <div data-mid-sponsor></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span>&copy; 2026 InboxPulse Tools</span>
+        <span><a href="../index.html">Home</a> &bull; <a href="./dns-checker.html">DNS Checker</a> &bull; <a href="../guides/index.html">All Guides</a> &bull; <a href="../advertise.html">Sponsor</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js"></script>
+  <script>
+    (function () {
+      const els = {
+        monthly: document.getElementById("calc-monthly"),
+        perInbox: document.getElementById("calc-per-inbox"),
+        perDomain: document.getElementById("calc-per-domain"),
+        workdays: document.getElementById("calc-workdays"),
+        mailboxCost: document.getElementById("calc-mailbox-cost"),
+        replyRate: document.getElementById("calc-reply-rate")
+      };
+
+      function recalc() {
+        const monthly = Math.max(500, Number(els.monthly.value) || 15000);
+        const perInbox = Math.max(10, Number(els.perInbox.value) || 35);
+        const perDomain = Math.max(1, Number(els.perDomain.value) || 3);
+        const workdays = Math.max(1, Number(els.workdays.value) || 22);
+        const mailboxCost = Math.max(1, Number(els.mailboxCost.value) || 6);
+        const replyRate = Math.max(0.1, Number(els.replyRate.value) || 1.5);
+
+        const dailyTarget = Math.ceil(monthly / workdays);
+        const mailboxes = Math.ceil(dailyTarget / perInbox);
+        const domains = Math.ceil(mailboxes / perDomain);
+        const domainYearCost = domains * 11;
+        const sequencerCost = monthly <= 5000 ? 37 : monthly <= 100000 ? 97 : 297;
+        const monthlyInfra = Math.round(mailboxes * mailboxCost + sequencerCost);
+        const replies = Math.round(monthly * (replyRate / 100));
+        const cpr = replies > 0 ? (monthlyInfra / replies).toFixed(2) : "0.00";
+
+        document.getElementById("out-domains").textContent = String(domains);
+        document.getElementById("out-domains-cost").textContent = `~$${domainYearCost}/yr domain renewals`;
+        document.getElementById("out-mailboxes").textContent = String(mailboxes);
+        document.getElementById("out-daily-cap").textContent = `~${dailyTarget.toLocaleString()} cold sends/day`;
+        document.getElementById("out-monthly-cost").textContent = `$${monthlyInfra.toLocaleString()}`;
+        document.getElementById("out-replies").textContent = replies.toLocaleString();
+        document.getElementById("out-cost-per-reply").textContent = `~$${cpr} infra cost / positive reply`;
+
+        const warmupRecommended = Math.min(20, Math.round(perInbox * 0.5));
+        document.getElementById("out-blueprint").innerHTML = [
+          `Purchase <strong>${domains} secondary lookalike domain(s)</strong> (never send cold volume from your primary corporate domain).`,
+          `Create <strong>${mailboxes} mailboxes</strong> (${perDomain} per domain) across Google Workspace and/or Microsoft 365.`,
+          `Publish valid <strong>SPF, 2048-bit DKIM, and DMARC</strong> on every domain and audit them in our <a href="./dns-checker.html">Live DNS Checker</a>.`,
+          `Run automated warmup for <strong>14–21 days</strong> ramping up to ${warmupRecommended} warmup emails/day before enabling cold sequences.`,
+          `Connect all ${mailboxes} mailboxes to an unlimited-inbox sequencer (estimated tier: <strong>$${sequencerCost}/mo</strong>) with inbox rotation and bounce protection enabled.`
+        ].map((line) => `<li>${line}</li>`).join("");
+      }
+
+      Object.values(els).forEach((el) => el.addEventListener("input", recalc));
+      recalc();
+
+      window.InboxPulse.onReady(function () {
+        window.InboxPulse.renderContextualAff(
+          document.getElementById("calc-aff-mount"),
+          ["instantly", "smartlead", "apollo"],
+          "Launch This Multi-Domain Stack Without Per-Inbox Fees",
+          "Both Instantly and Smartlead include unlimited sending accounts and built-in warmup on flat monthly pricing."
+        );
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cold Email & DNS Deliverability Error Fixes — InboxPulse</title>
+  <meta name="description" content="Diagnose and resolve SMTP bounce codes, SPF PermErrors, DMARC failures, and spam-folder drops.">
+  <link rel="canonical" href="https://inbox.aiverge.eu.cc/errors/index.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div id="sponsor-bar-mount"></div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand-logo"><span class="brand-mark">IP</span><span>InboxPulse</span></a>
+      <nav class="nav-links">
+        <a href="../tools/bulk-dns-checker.html">Bulk DNS</a>
+        <a href="../tools/dns-checker.html">DNS Checker</a>
+        <a href="../tools/spintax-checker.html">Spintax</a>
+        <a href="../tools/spam-checker.html">Spam Checker</a>
+        <a href="../guides/index.html">Guides</a>
+        <a href="../advertise.html" class="nav-sponsor-btn">Sponsor Us</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container" style="padding-top:32px;">
+    <h1 class="section-title" style="font-size:clamp(26px,4vw,36px);">Cold Email & DNS Error Fix Directory (14 Fixes)</h1>
+    <p class="section-sub">Diagnose and resolve SMTP bounce codes, SPF PermErrors, DMARC failures, and spam-folder drops.</p>
+    <div class="grid-3">
+      
+        <a class="tool-card" href="./550-5-7-26-unauthenticated-email.html">
+          <span class="badge badge-err" style="align-self:flex-start;">550 5.7.26</span>
+          <h3>Fix Gmail 550 5.7.26 Unauthenticated Email Error</h3>
+          <p>Gmail rejected your message because the sending domain failed both SPF and DKIM authentication or lacks a valid DMARC record.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./spf-permerror-too-many-lookups.html">
+          <span class="badge badge-err" style="align-self:flex-start;">SPF PermError</span>
+          <h3>Fix SPF PermError: Exceeded 10 DNS Lookup Limit</h3>
+          <p>RFC 7208 hard-caps SPF evaluation at 10 DNS lookups (including nested include: directives). Exceeding 10 causes automatic PermError failure.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./duplicate-spf-record-error.html">
+          <span class="badge badge-err" style="align-self:flex-start;">Multiple SPF Records</span>
+          <h3>Fix Multiple SPF Records Detected (RFC 7208 Violation)</h3>
+          <p>Publishing two separate TXT records starting with v=spf1 forces receiving servers to return PermError and ignore both.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./dmarc-missing-or-not-enabled.html">
+          <span class="badge badge-err" style="align-self:flex-start;">Missing DMARC</span>
+          <h3>Fix 'No DMARC Record Found' for Cold Email Domains</h3>
+          <p>Google and Yahoo require a valid _dmarc TXT record for bulk and outbound senders. Missing DMARC severely depresses inbox placement.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./dkim-signature-verification-failed.html">
+          <span class="badge badge-err" style="align-self:flex-start;">DKIM Fail</span>
+          <h3>Fix DKIM Signature Verification Failed (Bad Body Hash / Key Mismatch)</h3>
+          <p>DKIM fails when the public key TXT/CNAME is missing, proxied through Cloudflare Orange Cloud, truncated past 255 characters, or modified by email footers.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./550-5-7-1-message-rejected-as-spam.html">
+          <span class="badge badge-err" style="align-self:flex-start;">550 5.7.1</span>
+          <h3>Fix 550 5.7.1 Message Rejected as Spam / Policy Violation</h3>
+          <p>Triggered by low domain reputation, spammy copy keywords, blacklisted shared tracking links, or exceeding daily inbox volume caps.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./outlook-550-5-7-515-access-denied.html">
+          <span class="badge badge-err" style="align-self:flex-start;">550 5.7.515</span>
+          <h3>Fix Outlook / Hotmail 550 5.7.515 Access Denied Authentication Error</h3>
+          <p>Microsoft Exchange Online now enforces strict SPF + DKIM + DMARC alignment for high-volume domains sending into Outlook/Hotmail.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./gmail-spam-rate-above-0-3-percent.html">
+          <span class="badge badge-err" style="align-self:flex-start;">0.3% Spam Rate</span>
+          <h3>How to Keep Gmail Postmaster Spam Complaint Rate Below 0.3%</h3>
+          <p>Google Postmaster flags domains whose user-reported spam rate crosses 0.3% (ideal target is <0.1%), causing immediate spam-folder routing.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./spf-plus-all-security-risk.html">
+          <span class="badge badge-err" style="align-self:flex-start;">SPF +all</span>
+          <h3>Fix Dangerous SPF '+all' Mechanism Allowing Domain Spoofing</h3>
+          <p>Ending your SPF record with +all tells every mail server on earth that ANY IP address can spoof your domain—major spam filter red flag.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./custom-tracking-domain-blacklisted.html">
+          <span class="badge badge-err" style="align-self:flex-start;">Tracking Domain</span>
+          <h3>Fix Blacklisted Shared Tracking Domain in Cold Email Tools</h3>
+          <p>Using your sequencer's default shared open/click tracking URL puts your emails next to spammers sharing the exact same link domain.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./high-cold-email-hard-bounce-rate.html">
+          <span class="badge badge-err" style="align-self:flex-start;">Bounce Rate > 2%</span>
+          <h3>Fix High Cold Email Hard Bounce Rate (>2% Threshold)</h3>
+          <p>Sending to unverified catch-all, typo, disposable, or stale B2B addresses rapidly destroys mailbox sender reputation.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./dmarc-p-none-to-quarantine.html">
+          <span class="badge badge-err" style="align-self:flex-start;">DMARC p=none</span>
+          <h3>When & How to Upgrade DMARC from p=none to p=quarantine or p=reject</h3>
+          <p>Leaving DMARC at p=none only monitors failures without protecting your brand from spoofing or signaling mature security to mailbox providers.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./cold-email-broken-spintax-braces.html">
+          <span class="badge badge-err" style="align-self:flex-start;">Broken Spintax</span>
+          <h3>Fix Broken Cold Email Spintax Sending Raw {Hi|Hey} to Prospects</h3>
+          <p>One missing curly brace or mixing Instantly {{RANDOM}} syntax inside Smartlead causes prospects to receive literal raw brackets.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+        <a class="tool-card" href="./new-domain-cold-email-sandbox.html">
+          <span class="badge badge-err" style="align-self:flex-start;">New Domain Sandbox</span>
+          <h3>Fix Brand-New Secondary Domains Landing in Spam Immediately</h3>
+          <p>Domains registered under 14–30 days ago sit in ISP reputation sandboxes and get filtered aggressively if blasted on Day 1.</p>
+          <div class="tool-card-footer">View guide →</div>
+        </a>
+      
+    </div>
+    <div data-mid-sponsor></div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span>&copy; 2026 InboxPulse Tools</span>
+        <span><a href="../index.html">Home</a> &bull; <a href="../providers/index.html">DNS Setup</a> &bull; <a href="../errors/index.html">Error Fixes</a> &bull; <a href="../compare/index.html">Comparisons</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

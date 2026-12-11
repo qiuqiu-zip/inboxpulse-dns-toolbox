@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InboxPulse — Free Cold Email Deliverability, SPF/DMARC &amp; Spam Checker</title>
+  <meta name="description" content="Free cold email deliverability toolbox: live SPF, DKIM &amp; DMARC DNS checker, spam word analyzer, DNS record generator, and B2B email list cleaner. Zero signup required.">
+  <link rel="canonical" href="https://inbox.aiverge.eu.cc/">
+  <meta property="og:title" content="InboxPulse — Free Cold Email Deliverability &amp; DNS Toolbox">
+  <meta property="og:description" content="Audit SPF, DKIM, DMARC, MX records, check cold emails for spam trigger words, and clean B2B prospect lists for free.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "InboxPulse",
+    "url": "https://inbox.aiverge.eu.cc/",
+    "description": "Free cold email deliverability and DNS authentication toolbox for B2B sales teams, founders, and outreach agencies."
+  }
+  </script>
+</head>
+<body>
+  <div id="sponsor-bar-mount"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand-logo">
+        <span class="brand-mark">IP</span>
+        <span>InboxPulse</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./tools/dns-checker.html">DNS Checker</a>
+        <a href="./tools/bulk-dns-checker.html">Bulk DNS</a>
+        <a href="./tools/spintax-checker.html">Spintax</a>
+        <a href="./tools/spam-checker.html">Spam Checker</a>
+        <a href="./tools/spf-dmarc-generator.html">SPF/DMARC Gen</a>
+        <a href="./tools/domain-calculator.html">Domain Calc</a>
+        <a href="./guides/index.html">Guides</a>
+        <a href="./advertise.html" class="nav-sponsor-btn">Sponsor Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-pill">100% Free &bull; Runs Live in Your Browser &bull; No Login Required</div>
+        <h1>Keep Your Cold Emails Out of Spam Folders</h1>
+        <p class="lead">
+          Instant SPF, DKIM, DMARC &amp; MX diagnostics, spam trigger word detection, DNS record generation, and B2B list cleaning—built for outbound teams and founders.
+        </p>
+
+        <form class="quick-check-form" id="home-quick-check">
+          <input
+            type="text"
+            class="input-text"
+            id="home-domain-input"
+            placeholder="Enter your sending domain (e.g. stripe.com or yourcompany.io)"
+            aria-label="Sending domain"
+            required
+          >
+          <button type="submit" class="btn btn-primary">Run Free DNS Audit</button>
+        </form>
+
+        <div class="sample-links">
+          Try live audit:
+          <button type="button" data-sample="stripe.com">stripe.com</button>
+          <button type="button" data-sample="hubspot.com">hubspot.com</button>
+          <button type="button" data-sample="notion.so">notion.so</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2 class="section-title">Free Deliverability Toolbox</h2>
+      <p class="section-sub">Seven battle-tested, zero-login utilities built for B2B outbound teams and lead-generation agencies.</p>
+
+      <div class="grid-3">
+        <a class="tool-card" href="./tools/bulk-dns-checker.html" style="border-color:#93c5fd;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="tool-icon">⚡</div>
+            <span class="badge badge-info">Agency Favorite</span>
+          </div>
+          <h3>Bulk Multi-Domain DNS Auditor (Up to 50)</h3>
+          <p>Paste 10–50 secondary sending domains to check SPF lookups, DMARC policy, and MX provider concurrently—then export a clean CSV audit report.</p>
+          <div class="tool-card-footer">Audit domains in bulk →</div>
+        </a>
+
+        <a class="tool-card" href="./tools/spintax-checker.html" style="border-color:#93c5fd;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="tool-icon">🔀</div>
+            <span class="badge badge-ok">Instantly ↔ Smartlead</span>
+          </div>
+          <h3>Cold Email Spintax Checker &amp; Converter</h3>
+          <p>Validate <code>{Hi|Hey}</code> and Instantly <code>{{RANDOM}}</code> syntax, catch broken braces, count total variations, and convert formats in one click.</p>
+          <div class="tool-card-footer">Test &amp; convert spintax →</div>
+        </a>
+
+        <a class="tool-card" href="./tools/dns-checker.html">
+          <div class="tool-icon">🛡️</div>
+          <h3>Live SPF, DKIM, DMARC &amp; MX Checker</h3>
+          <p>Query real DNS records via Cloudflare DoH, detect lookup limit errors (&gt;10 lookups), score your domain 0–100, and copy exact fix records.</p>
+          <div class="tool-card-footer">Audit a single domain →</div>
+        </a>
+
+        <a class="tool-card" href="./tools/spam-checker.html">
+          <div class="tool-icon">🔍</div>
+          <h3>Cold Email Spam Word Analyzer</h3>
+          <p>Scan subject lines and email copy against 200+ spam filter triggers, ALL-CAPS flags, link density, and reading grade with safe rewrite tips.</p>
+          <div class="tool-card-footer">Check your email copy →</div>
+        </a>
+
+        <a class="tool-card" href="./tools/spf-dmarc-generator.html">
+          <div class="tool-icon">⚙️</div>
+          <h3>SPF &amp; DMARC Record Generator</h3>
+          <p>Select your email providers (Google Workspace, Microsoft 365, Instantly, Smartlead, Zoho, AWS SES) and generate compliant TXT records in seconds.</p>
+          <div class="tool-card-footer">Generate DNS records →</div>
+        </a>
+
+        <a class="tool-card" href="./tools/email-list-cleaner.html">
+          <div class="tool-icon">🧹</div>
+          <h3>B2B Email List Cleaner &amp; Segmenter</h3>
+          <p>Deduplicate leads locally in your browser, strip syntax errors, filter out disposable &amp; role-based emails, and export clean B2B CSVs.</p>
+          <div class="tool-card-footer">Clean your CSV list →</div>
+        </a>
+      </div>
+
+      <div class="grid-2 mt-16">
+        <a class="tool-card" href="./tools/domain-calculator.html">
+          <div class="tool-icon">🧮</div>
+          <h3>Cold Email Domain &amp; Cost Calculator</h3>
+          <p>Plan how many secondary domains, Google Workspace/M365 mailboxes, and warmup days you need to hit monthly sending volume safely.</p>
+          <div class="tool-card-footer">Plan your infra →</div>
+        </a>
+
+        <a class="tool-card" href="./guides/index.html" style="background:var(--brand-soft); border-color:#bfdbfe;">
+          <div class="tool-icon">📚</div>
+          <h3>10+ Deliverability &amp; DNS Playbooks</h3>
+          <p>Step-by-step setup guides for Google Workspace, Microsoft 365, Cloudflare, Namecheap, SPF PermError fixes, and tool comparisons.</p>
+          <div class="tool-card-footer">Browse full library →</div>
+        </a>
+      </div>
+
+      <div id="home-aff-mount"></div>
+
+      <div class="mt-32">
+        <h2 class="section-title">Deliverability &amp; Cold Email Guides</h2>
+        <p class="section-sub">Practical, data-backed playbooks for B2B outbound teams in 2026.</p>
+
+        <div class="grid-3">
+          <a class="tool-card" href="./guides/instantly-vs-smartlead.html">
+            <span class="badge badge-info" style="align-self:flex-start;">Comparison</span>
+            <h3>Instantly vs Smartlead (2026): Full Deliverability Breakdown</h3>
+            <p>Pricing, warmup pools, agency white-label features, and which platform wins for solo founders vs lead-gen agencies.</p>
+            <div class="tool-card-footer">Read comparison →</div>
+          </a>
+
+          <a class="tool-card" href="./guides/fix-dmarc-spf-cold-email.html">
+            <span class="badge badge-ok" style="align-self:flex-start;">Checklist</span>
+            <h3>Fix SPF, DKIM &amp; DMARC for Cold Email in 10 Minutes</h3>
+            <p>Step-by-step setup guide to pass Google &amp; Yahoo bulk sender authentication requirements without breaking existing mail.</p>
+            <div class="tool-card-footer">Read checklist →</div>
+          </a>
+
+          <a class="tool-card" href="./guides/best-email-warmup-tools.html">
+            <span class="badge badge-warn" style="align-self:flex-start;">Roundup</span>
+            <h3>5 Best Email Warmup Tools in 2026 to Avoid Spam</h3>
+            <p>Comparing Instantly, Smartlead, Warmup Inbox, and lemlist lemwarm on inbox placement, pool quality, and cost per inbox.</p>
+            <div class="tool-card-footer">Read roundup →</div>
+          </a>
+        </div>
+      </div>
+
+      <div data-mid-sponsor></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-logo" style="margin-bottom:10px;">
+            <span class="brand-mark">IP</span>
+            <span>InboxPulse</span>
+          </div>
+          <p style="margin:0;">Free, browser-first cold email deliverability and DNS authentication tools. No data stored on our servers.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Free Tools</h4>
+          <ul>
+            <li><a href="./tools/bulk-dns-checker.html">Bulk DNS Auditor (50 Domains)</a></li>
+            <li><a href="./tools/spintax-checker.html">Spintax Checker &amp; Converter</a></li>
+            <li><a href="./tools/dns-checker.html">SPF / DKIM / DMARC Checker</a></li>
+            <li><a href="./tools/spam-checker.html">Spam Word Analyzer</a></li>
+            <li><a href="./tools/spf-dmarc-generator.html">SPF &amp; DMARC Generator</a></li>
+            <li><a href="./tools/email-list-cleaner.html">B2B Email List Cleaner</a></li>
+            <li><a href="./tools/domain-calculator.html">Domain &amp; Cost Calculator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Directories &amp; Guides</h4>
+          <ul>
+            <li><a href="./guides/index.html">All 10 Deliverability Guides</a></li>
+            <li><a href="./providers/index.html">24 Provider &amp; Registrar DNS Setups</a></li>
+            <li><a href="./errors/index.html">14 Bounce &amp; DNS Error Fixes</a></li>
+            <li><a href="./compare/index.html">40 Software Comparisons</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="./advertise.html">Sponsor / Advertise</a></li>
+            <li><a href="./privacy.html">Privacy &amp; Disclosure</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 InboxPulse Tools. Built for B2B deliverability.</span>
+        <span>All DNS queries run client-side via Cloudflare &amp; Google DoH.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/site.js"></script>
+  <script>
+    document.getElementById("home-quick-check").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var val = document.getElementById("home-domain-input").value.trim();
+      if (!val) return;
+      window.location.href = "./tools/dns-checker.html?domain=" + encodeURIComponent(val);
+    });
+    document.querySelectorAll("[data-sample]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var d = btn.getAttribute("data-sample");
+        window.location.href = "./tools/dns-checker.html?domain=" + encodeURIComponent(d);
+      });
+    });
+    window.InboxPulse.onReady(function () {
+      window.InboxPulse.renderContextualAff(
+        document.getElementById("home-aff-mount"),
+        ["instantly", "smartlead", "warmupinbox"],
+        "Recommended Cold Email & Warmup Stack (2026)",
+        "Passing DNS checks is step one. Pair your authenticated domains with automated inbox rotation and warmup."
+      );
+    });
+  </script>
+</body>
+</html>

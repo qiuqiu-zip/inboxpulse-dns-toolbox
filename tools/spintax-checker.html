@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Cold Email Spintax Checker, Previewer &amp; Instantly Converter — InboxPulse</title>
+  <meta name="description" content="Validate cold email spintax ({Hi|Hey} and Instantly {{RANDOM | Hi | Hey}}), catch broken brackets before sending, count total unique variations, and preview live outputs.">
+  <link rel="canonical" href="https://inbox.aiverge.eu.cc/tools/spintax-checker.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "InboxPulse Cold Email Spintax Checker & Format Converter",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <div id="sponsor-bar-mount"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand-logo">
+        <span class="brand-mark">IP</span>
+        <span>InboxPulse</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./dns-checker.html">DNS Checker</a>
+        <a href="./bulk-dns-checker.html">Bulk DNS</a>
+        <a href="./spintax-checker.html" class="active">Spintax</a>
+        <a href="./spam-checker.html">Spam Checker</a>
+        <a href="./spf-dmarc-generator.html">SPF/DMARC Gen</a>
+        <a href="./domain-calculator.html">Domain Calc</a>
+        <a href="../guides/index.html">Guides</a>
+        <a href="../advertise.html" class="nav-sponsor-btn">Sponsor Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:32px;">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span class="badge badge-info">Supports Standard {a|b} &amp; Instantly {{RANDOM | a | b}}</span>
+        <a href="./spam-checker.html" style="font-size:13.5px; font-weight:600;">Also scan copy for spam words →</a>
+      </div>
+      <h1 style="margin:10px 0 8px; font-size:clamp(24px,3.6vw,34px); letter-spacing:-0.02em;">
+        Cold Email Spintax Checker, Variation Counter &amp; Converter
+      </h1>
+      <p style="margin:0 0 18px; color:var(--ink-secondary);">
+        Catch broken curly braces before blasting 2,000 prospects. Safely ignores merge variables like <code>{{firstName}}</code> and converts between Instantly and Smartlead spintax in one click.
+      </p>
+
+      <textarea id="spintax-input" class="textarea" rows="8" placeholder="Paste your spintax email template here...&#10;Example: {Hi|Hey|Hello} {{firstName}},&#10;{Noticed|Saw} {{companyName}} is {scaling|growing} outbound this quarter."></textarea>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+        <button type="button" id="sp-sample-std" class="btn btn-secondary btn-sm">Load Agency Template ({a|b})</button>
+        <button type="button" id="sp-sample-instantly" class="btn btn-secondary btn-sm">Load Instantly {{RANDOM}} Template</button>
+        <button type="button" id="sp-convert-instantly" class="btn btn-primary btn-sm">Convert → Instantly {{RANDOM}}</button>
+        <button type="button" id="sp-convert-std" class="btn btn-secondary btn-sm">Convert → Standard {a|b}</button>
+        <button type="button" id="sp-copy-template" class="btn btn-secondary btn-sm">Copy Template</button>
+      </div>
+    </div>
+
+    <div class="grid-4 mt-24">
+      <div class="card" style="padding:16px;">
+        <div style="font-size:12px; color:var(--ink-muted);">Syntax Status</div>
+        <div id="sp-status" style="font-size:22px; font-weight:800; color:var(--ink); margin-top:4px;">Ready</div>
+      </div>
+      <div class="card" style="padding:16px;">
+        <div style="font-size:12px; color:var(--ink-muted);">Unique Variations</div>
+        <div id="sp-combos" style="font-size:26px; font-weight:800; color:var(--brand); margin-top:2px;">0</div>
+      </div>
+      <div class="card" style="padding:16px;">
+        <div style="font-size:12px; color:var(--ink-muted);">Spintax Blocks</div>
+        <div id="sp-blocks" style="font-size:26px; font-weight:800; color:var(--ink); margin-top:2px;">0</div>
+      </div>
+      <div class="card" style="padding:16px;">
+        <div style="font-size:12px; color:var(--ink-muted);">Uniqueness Rating</div>
+        <div id="sp-rating" style="font-size:20px; font-weight:800; color:var(--ink-muted); margin-top:4px;">--</div>
+      </div>
+    </div>
+
+    <div id="sp-errors-box" class="card mt-24" style="display:none; border-color:var(--err-border); background:var(--err-bg); color:var(--err);"></div>
+
+    <div class="card mt-24">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <h2 style="margin:0; font-size:19px;">Live Generated Email Variations</h2>
+          <div id="sp-vars-detected" style="font-size:13px; color:var(--ink-muted); margin-top:2px;"></div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <input type="text" id="sp-var-first" class="input-text" style="width:130px; padding:6px 10px; font-size:13px;" value="Sarah" placeholder="firstName">
+          <input type="text" id="sp-var-company" class="input-text" style="width:150px; padding:6px 10px; font-size:13px;" value="Acme SaaS" placeholder="companyName">
+          <button type="button" id="sp-regen-btn" class="btn btn-primary btn-sm">Shuffle 5 Variations</button>
+        </div>
+      </div>
+
+      <div id="sp-previews" class="grid-2" style="gap:14px;">
+        <div style="color:var(--ink-muted); font-size:14px;">Paste a spintax template or click a sample button above to preview live variations.</div>
+      </div>
+    </div>
+
+    <div id="sp-aff-mount"></div>
+
+    <section class="prose mt-32 card">
+      <h2>Why Spintax Matters for Cold Email Deliverability in 2026</h2>
+      <p>
+        Gmail and Microsoft 365 fingerprint bulk cold emails when hundreds of identical messages leave your workspace.
+        Adding <strong>4–6 natural spintax variations</strong> (greeting, opener, value prop phrasing, and sign-off) multiplies your template into <strong>100+ unique versions</strong> so every prospect receives a distinct footprint.
+      </p>
+      <ul>
+        <li><strong>Instantly.ai format:</strong> Uses <code>{{RANDOM | Hi | Hey | Hello}}</code> for spintax and <code>{{firstName}}</code> for merge fields.</li>
+        <li><strong>Smartlead &amp; lemlist format:</strong> Uses standard single-brace <code>{Hi|Hey|Hello}</code> for spintax and <code>{{first_name}}</code> for merge fields.</li>
+      </ul>
+    </section>
+
+    <div data-mid-sponsor></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span>&copy; 2026 InboxPulse Tools</span>
+        <span><a href="../index.html">Home</a> &bull; <a href="./bulk-dns-checker.html">Bulk DNS Auditor</a> &bull; <a href="./spam-checker.html">Spam Checker</a> &bull; <a href="../advertise.html">Sponsor</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/spintax-checker.js"></script>
+</body>
+</html>

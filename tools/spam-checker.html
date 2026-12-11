@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Cold Email Spam Word Checker &amp; Deliverability Analyzer — InboxPulse</title>
+  <meta name="description" content="Scan your cold email subject line and body for 200+ spam trigger words, ALL-CAPS flags, excessive links, and reading time. Instant highlights and rewrite tips.">
+  <link rel="canonical" href="https://inbox.aiverge.eu.cc/tools/spam-checker.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "InboxPulse Cold Email Spam Word Checker",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <div id="sponsor-bar-mount"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand-logo">
+        <span class="brand-mark">IP</span>
+        <span>InboxPulse</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./dns-checker.html">DNS Checker</a>
+        <a href="./spam-checker.html" class="active">Spam Checker</a>
+        <a href="./spf-dmarc-generator.html">SPF/DMARC Gen</a>
+        <a href="./email-list-cleaner.html">List Cleaner</a>
+        <a href="../guides/instantly-vs-smartlead.html">Guides</a>
+        <a href="../advertise.html" class="nav-sponsor-btn">Sponsor Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:32px;">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span class="badge badge-info">Copy Deliverability Audit</span>
+        <a href="./spintax-checker.html" style="font-size:13.5px; font-weight:600;">Using Spintax? Test {a|b} &amp; Instantly {{RANDOM}} →</a>
+      </div>
+      <h1 style="margin:10px 0 8px; font-size:clamp(24px,3.6vw,34px); letter-spacing:-0.02em;">
+        Cold Email Spam Word &amp; Readability Checker
+      </h1>
+      <p style="margin:0 0 20px; color:var(--ink-secondary);">
+        Paste your subject line and email body below. Everything analyzes live in your browser—your copy is never uploaded or logged.
+      </p>
+
+      <div style="margin-bottom:14px;">
+        <label for="subject-input" style="display:block; font-weight:600; font-size:14px; margin-bottom:6px;">Subject Line</label>
+        <input type="text" id="subject-input" class="input-text" placeholder="e.g. Quick question about Acme's outbound workflow">
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <label for="body-input" style="display:block; font-weight:600; font-size:14px; margin-bottom:6px;">Email Body</label>
+        <textarea id="body-input" class="textarea" rows="8" placeholder="Paste your cold email copy here..."></textarea>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" id="load-bad-sample" class="btn btn-secondary btn-sm">Load Spammy Sample</button>
+        <button type="button" id="load-good-sample" class="btn btn-secondary btn-sm">Load Clean B2B Sample</button>
+        <button type="button" id="clear-spam" class="btn btn-secondary btn-sm">Clear</button>
+      </div>
+    </div>
+
+    <div class="grid-2 mt-24">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h2 style="margin:0; font-size:19px;">Deliverability Score</h2>
+          <span id="spam-badge" class="badge badge-info">Waiting for input</span>
+        </div>
+        <div id="spam-score-big" style="font-size:44px; font-weight:800; line-height:1.1; color:var(--ink);">-- <span style="font-size:16px; color:var(--ink-muted); font-weight:600;">/ 100</span></div>
+
+        <div class="grid-2 mt-16" style="gap:10px;">
+          <div style="background:var(--surface-muted); padding:12px; border-radius:8px;">
+            <div style="font-size:12px; color:var(--ink-muted);">Word Count</div>
+            <div id="stat-words" style="font-size:20px; font-weight:700;">0</div>
+          </div>
+          <div style="background:var(--surface-muted); padding:12px; border-radius:8px;">
+            <div style="font-size:12px; color:var(--ink-muted);">Spam Triggers Found</div>
+            <div id="stat-triggers" style="font-size:20px; font-weight:700;">0</div>
+          </div>
+          <div style="background:var(--surface-muted); padding:12px; border-radius:8px;">
+            <div style="font-size:12px; color:var(--ink-muted);">Links Detected</div>
+            <div id="stat-links" style="font-size:20px; font-weight:700;">0</div>
+          </div>
+          <div style="background:var(--surface-muted); padding:12px; border-radius:8px;">
+            <div style="font-size:12px; color:var(--ink-muted);">Reading Time</div>
+            <div id="stat-readtime" style="font-size:20px; font-weight:700;">0s</div>
+          </div>
+        </div>
+
+        <h3 style="margin:20px 0 8px; font-size:15.5px;">Actionable Findings</h3>
+        <ul id="spam-findings" style="margin:0; padding-left:18px; font-size:14px; color:var(--ink-secondary);">
+          <li>Start typing or click a sample button to see live deliverability diagnostics.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 12px; font-size:19px;">Highlighted Copy Preview</h2>
+        <div id="spam-preview" class="spam-preview" style="color:var(--ink-muted);">
+          Your highlighted email copy will appear here in real time...
+        </div>
+        <div id="trigger-tags" class="mt-16" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+      </div>
+    </div>
+
+    <div id="spam-aff-mount"></div>
+    <div data-mid-sponsor></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span>&copy; 2026 InboxPulse Tools</span>
+        <span><a href="../index.html">Home</a> &bull; <a href="./dns-checker.html">DNS Checker</a> &bull; <a href="./spf-dmarc-generator.html">SPF/DMARC Gen</a> &bull; <a href="../advertise.html">Sponsor</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/spam-checker.js"></script>
+</body>
+</html>
